@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy Massoud</title>
+<meta name="claude:search" content="A playful collection page that lists portfolio websites and LinkedIn posters that closely resemble a product designer's original work. Each copy sits beside the original with a drag slider, dates and the details that match. Bold portfolio styling with an animated cartoon character, giant display type, floating stickers and an orange accent, in the spirit of Copy Dennis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Clash;src:url(img/ClashDisplay-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:Clash;src:url(img/ClashDisplay-Semibold.otf) format("opentype");font-weight:600;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#0f172a;--mute:#64748b;--line:#e8e8ec;--or:#ff4e00;--or2:#ff7a3d;--soft:#fff3ec;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Clash,"Arial Black",sans-serif;font-weight:700;line-height:.9;margin:0;letter-spacing:-.02em}
+h3{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:99px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.12)}
+.pill.or{background:var(--or);border-color:var(--or);color:#fff}
+.pill.or:hover{box-shadow:0 12px 28px rgba(255,78,0,.35)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);z-index:30;display:flex;gap:6px;align-items:center;max-width:calc(100% - 24px);animation:navIn .9s .9s var(--ease) forwards}
+@keyframes navIn{to{transform:translate(-50%,0)}}
+nav .in{position:relative;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(15,23,42,.08);box-shadow:0 8px 30px rgba(15,23,42,.06)}
+nav .in a{position:relative;z-index:1;padding:10px 15px;border-radius:99px;font-size:13px;text-decoration:none;color:#475569;white-space:nowrap;transition:color .3s}
+nav .in a.on{color:#fff;font-weight:600}
+nav .blob{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:var(--or);transition:left .45s var(--ease),width .45s var(--ease)}
+nav .pill{height:44px;font-size:13px}
+@media(max-width:560px){nav .in a:nth-child(n+4){display:none}}
+
+.hero{position:relative;min-height:max(640px,100svh);overflow:hidden;background:transparent}
+
+.words{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 10vh max(20px,5vw);pointer-events:none}
+.words .w{font-size:clamp(52px,11vw,190px);text-transform:uppercase;white-space:nowrap;display:flex;overflow:hidden;line-height:.86}
+.words .w span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.words .w2{color:var(--or)}
+@keyframes up{to{transform:none}}
+.strike{position:relative;margin:0 0 18px 4px;transform:rotate(-2deg);transform-origin:0 50%;font:500 clamp(16px,1.8vw,22px)/1.2 "IBM Plex Sans",sans-serif;color:var(--mute);white-space:nowrap;opacity:0;animation:fade .6s 1.1s forwards}
+.strike s{text-decoration-color:var(--or);text-decoration-thickness:3px}
+@keyframes fade{to{opacity:1}}
+.char{position:absolute;right:max(10px,4vw);bottom:0;height:min(84svh,780px);aspect-ratio:778/1345;transform:translate(0,30px);opacity:0;animation:charIn 1.2s .5s var(--ease) forwards;z-index:3}
+@keyframes charIn{to{opacity:1;transform:translate(0,0)}}
+.char img{width:100%;height:100%;display:block;object-fit:contain;transform-origin:50% 100%;animation:idle 5s ease-in-out 1.8s infinite}
+@keyframes idle{50%{transform:scale(1.012) rotate(-.4deg)}}
+.bub{position:absolute;left:58%;top:18%;width:max-content;max-width:230px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;line-height:1.35;padding:13px 17px;border-radius:20px 20px 20px 4px;transform:scale(0);transform-origin:0 100%;max-width:min(210px,calc(100vw - 100% - 20px));animation:pop .6s 2s var(--ease) forwards}
+.bub::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite;color:var(--or)}
+.bub.done::after{content:""}
+@keyframes pop{to{transform:scale(1) rotate(3deg)}}
+@keyframes blink{50%{opacity:0}}
+.stk{position:absolute;z-index:2;width:clamp(120px,15vw,210px);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.18);border:4px solid #fff;opacity:0;animation:stkIn .9s var(--ease) forwards;transition:translate .25s linear}
+.stk img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center top}
+.stk b{position:absolute;left:8px;top:8px;background:var(--ink);color:#fff;font:600 11px/1 "IBM Plex Sans",sans-serif;padding:5px 8px;border-radius:99px}
+.stk .in2{animation:float 6s ease-in-out infinite}
+@keyframes stkIn{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes float{50%{transform:translateY(-14px) rotate(1.5deg)}}
+.intro{position:absolute;left:max(20px,5vw);right:20px;bottom:28px;z-index:4;display:flex;flex-direction:column;flex-wrap:wrap;justify-content:flex-start;align-items:start;gap:16px;opacity:0;animation:fade .8s 1.4s forwards}
+.intro p{margin:0;max-width:340px;color:#334155;font-size:15px}
+.intro .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.scroll-h{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;width:26px;height:42px;border:2px solid #cbd5e1;border-radius:99px}
+.scroll-h::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--or);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+@media(max-width:860px){.scroll-h{display:none}.stk.s3,.stk.s4{display:none}}
+@media(max-width:640px){.char{height:52svh;bottom:150px;right:0}.intro{left:20px;bottom:20px}.bub{left:52%;max-width:150px;font-size:13px;padding:10px 13px}.words{justify-content:start;padding:110px 0 0 20px}}
+</style>
+<nav aria-label="Main">
+  <div class="in"><span class="blob"></span><a class="on" href="#top">Collection</a><a href="#websites">Websites</a><a href="#posters">Posters</a><a href="#submit">Submit</a></div>
+  <a class="pill or" href="https://amass3oud.vercel.app/" target="_blank" rel="noopener">Original site ↗</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="words" aria-hidden="true">
+    <div class="strike"><s>Ahmed</s> Copy Massoud · the collection</div>
+    <div class="w w1 disp" data-t="COPY"></div>
+    <div class="w w2 disp" data-t="MASSOUD"></div>
+  </div>
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Copy Massoud: the collection</h1>
+  <div class="char">
+    <img src="img/duo.webp" alt="Ahmed's character, arms crossed, eyeing a masked thief carrying a loot bag" width="778" height="1345">
+    <div class="bub" id="bub" aria-live="polite"></div>
+  </div>
+  <div class="intro">
+    <p>Portfolios and posters that look a lot like mine. Each copy sits next to the original, with dates and the details that match.</p>
+    <div class="ctas"><a class="pill or" href="#websites">See the copies ↓</a><a class="pill" href="#submit">Found one?</a></div>
+  </div>
+  <div class="scroll-h" aria-hidden="true"></div>
+</header>
+
+<style>
+.band{background:var(--or);color:#fff;overflow:hidden;transform:rotate(-2deg) scale(1.04);margin:-18px 0 0;position:relative;z-index:5;box-shadow:0 10px 30px rgba(255,78,0,.25)}
+.band .tr{display:flex;width:max-content;animation:mq 28s linear infinite}
+.band span{font:700 clamp(28px,4vw,48px)/1 Clash,sans-serif;text-transform:uppercase;padding:18px 0;white-space:nowrap}
+.band i{font-style:normal;display:inline-block;margin:0 28px;color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.count .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-block:80px 20px}
+.count .wrap>div{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:220px;padding:28px 30px;border-radius:30px;background:#f6f7f9;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .9s var(--ease)}
+.count .wrap>div:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(15,23,42,.08)}
+.count .wrap>div:first-child{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 20px 40px rgba(255,78,0,.22)}
+.count b{display:block;font:700 clamp(64px,8vw,120px)/.85 Clash,sans-serif;color:var(--ink);letter-spacing:-.03em}
+.count .wrap>div:first-child b{color:#fff}
+.count span{order:-1;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px;font-weight:500}
+.count span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+.count .wrap>div:first-child span{color:#fff}
+.count .wrap>div:first-child span::before{background:#fff}
+@media(max-width:560px){.count .wrap{grid-template-columns:1fr 1fr;gap:12px}.count .wrap>div{min-height:170px;padding:22px;border-radius:24px}.count .wrap>div:first-child{grid-column:span 2}}
+</style>
+<section class="count" aria-label="Totals"><div class="wrap" id="totals"></div></section>
+
+<style>
+.sec{padding:90px 0 60px;position:relative}
+.sec.dark{background:var(--ink);color:#fff;border-radius:44px 44px 0 0;margin-top:40px}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;margin-bottom:44px}
+.head p{max-width:560px;font-size:17px}
+.head h2{font-size:clamp(64px,12vw,170px);text-transform:uppercase}
+.head h2 span{color:var(--or)}
+.head p{margin:0;color:var(--mute)}
+.dark .head p{color:#94a3b8}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+.orig{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;margin-bottom:48px}
+.orig .shot{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.18);transform:rotate(-1.5deg);transition:transform .6s var(--ease)}
+.orig:hover .shot{transform:rotate(0) scale(1.01)}
+.orig .shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center top}
+.crown{position:absolute;top:-16px;left:-10px;z-index:2;background:var(--or);color:#fff;font:600 14px/1 "IBM Plex Sans",sans-serif;text-transform:uppercase;padding:12px 16px;border-radius:12px;transform:rotate(-8deg);box-shadow:0 10px 20px rgba(255,78,0,.35)}
+.orig h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+.orig p{margin:0;color:var(--mute)}
+.dark .orig p{color:#cbd5e1}
+.orig .date{display:inline-flex;margin-top:18px;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--or)}
+.dark .orig .date{background:rgba(255,78,0,.15)}
+.orig .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.orig .acts .date{margin-top:0;text-decoration:none}
+.orig .acts .date:hover{text-decoration:underline}
+@media(max-width:760px){.orig{grid-template-columns:1fr}}
+.orig.web{grid-template-columns:1fr;gap:28px}
+.bw{border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px rgba(15,23,42,.14);overflow:hidden}
+.bw-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bw-bar .dots{display:flex;gap:7px}.bw-bar .dots i{width:11px;height:11px;border-radius:50%;background:#e2e3e7}
+.bw-bar .seg{display:flex;gap:2px;padding:3px;border-radius:99px;background:#f1f2f4;font-size:13px}
+.bw-bar .seg span{padding:7px 14px;border-radius:99px;color:#475569}.bw-bar .seg .on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.bw-bar .fs{font-size:13px;text-decoration:none;color:#334155;white-space:nowrap}
+.bw-bar .url{flex:1;display:flex;align-items:center;gap:8px;max-width:520px;margin-left:auto;padding:9px 16px;border-radius:99px;background:#f1f2f4;color:#475569;font-size:14px;white-space:nowrap;overflow:hidden}
+.bw-bar .go{font-size:18px;text-decoration:none;color:#334155;padding:4px 6px}
+.bw-view{position:relative;container-type:inline-size;background:#f8f9fb}
+.pf{position:relative;aspect-ratio:16/8.6;overflow:hidden}
+.pf-nav{position:absolute;top:3.2cqw;left:0;right:0;display:flex;justify-content:center;gap:1.2cqw;font-size:1.25cqw}
+.pf-nav .in{display:flex;gap:2.2cqw;align-items:center;padding:.45cqw .5cqw;border:1px solid var(--line);border-radius:99px;background:#fff;color:#64748b;letter-spacing:.05em}
+.pf-nav .in b{background:var(--or);color:#fff;padding:.9cqw 1.6cqw;border-radius:99px}
+.pf-nav .in span:last-child{margin-right:1.6cqw}
+.pf-nav .cta{background:var(--or);color:#fff;padding:1.35cqw 2.4cqw;border-radius:99px;letter-spacing:.05em}
+.pf-tx{position:absolute;left:7cqw;top:21cqw;width:60cqw}
+.pf-name{font:700 9.4cqw/.86 Clash,sans-serif;text-transform:uppercase;color:#141b2d;letter-spacing:-.02em}
+.pf-name span{display:block;color:#ee5a28}
+.pf-role{font:500 3.4cqw/1.2 "IBM Plex Sans",sans-serif;color:#374151;margin:2.6cqw 0 1.6cqw}
+.pf-tx p{margin:0 0 2.4cqw;font-size:1.85cqw;line-height:1.55;color:#4b5563;max-width:58cqw}
+.pf-btn{display:inline-block;font-size:1.9cqw;font-weight:500;color:#ee5a28;padding:1.4cqw 3.2cqw;border:1px solid var(--line);border-radius:99px;background:#fff}
+.li-view{position:relative;background:#f4f2ee;padding:28px 16px 90px}
+.li{max-width:600px;margin:0 auto;background:#fff;border-radius:12px;border:1px solid #e0dfdc;color:#191919;font-size:14px;line-height:1.45;overflow:hidden}
+.li header{display:flex;gap:10px;align-items:flex-start;padding:14px 16px 6px}
+.li header img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.li header div{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.li header b{font-size:14px}.li header span{font-size:12px;color:#666}
+.li header em{font-style:normal;color:#0a66c2;font-weight:600;font-size:14px;white-space:nowrap}
+.li-tx{padding:4px 16px 12px}.li-tx p{margin:0 0 10px}
+.li-tx:not(.open) p:nth-child(n+2){display:none}
+.li-tx.open #liMore{display:none}
+#liMore{border:0;background:none;padding:0;color:#666;font:inherit;cursor:pointer}
+.li-img{display:block;width:100%;height:auto}
+.li-stats{display:flex;justify-content:space-between;padding:8px 16px;font-size:12px;color:#666;border-bottom:1px solid #e8e8e8}
+.li-stats i{font-style:normal;display:inline-flex;width:18px;height:18px;margin-right:-5px;align-items:center;justify-content:center;font-size:11px;border-radius:50%;background:#fff;border:1px solid #fff}
+.li-stats i.r3{margin-right:4px}
+.li-acts{display:flex;justify-content:space-around;padding:6px 8px}
+.li-acts span{padding:10px 8px;font-weight:600;color:#666;font-size:14px}
+.dark .orig.web>div>p{color:#cbd5e1}
+.li-tx p{color:#191919}
+.bw{position:relative}
+#pfFrame{position:absolute;top:0;left:0;width:1440px;height:810px;border:0;transform-origin:0 0;background:#fff}
+.bw-view{overflow:hidden}
+.bw-badge{pointer-events:none}
+.bw-badge{position:absolute;left:2.6cqw;bottom:2.2cqw;display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 10px 30px rgba(15,23,42,.14);font-size:13px;color:#64748b}
+.bw-badge b{display:block;color:var(--ink);font-size:15px}
+.bw-badge em{font-style:normal;font-weight:600;color:#fff;background:var(--or);padding:6px 10px;border-radius:8px}
+@media(max-width:640px){.bw-bar .fs,.bw-bar .seg{display:none}.bw-badge{position:static;margin:12px;width:max-content}}
+
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:28px}
+.card{position:relative;border-radius:30px;padding:16px 16px 22px;background:#fff;box-shadow:0 1px 0 rgba(15,23,42,.04),0 20px 50px rgba(15,23,42,.07);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(15,23,42,.12)}
+.dark .card{background:#1e293b;box-shadow:none}
+.dark .card:hover{box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.num{position:absolute;top:-14px;right:22px;z-index:3;background:var(--ink);color:#fff;font:600 13px/1 "IBM Plex Sans",sans-serif;padding:9px 13px;border-radius:12px;transform:rotate(4deg)}
+.dark .num{background:var(--or)}
+.cmp{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#eee;--x:50%;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;pointer-events:none;background:#fff}
+#posterCards .cmp{aspect-ratio:921/481}
+.cmp{border:1px solid var(--line)}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.3)}
+.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 6px 18px rgba(255,78,0,.5);transition:transform .3s var(--ease)}
+.cmp:hover .bar::after{transform:scale(1.12)}
+.cmp .lb{position:absolute;top:12px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:99px;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cmp .l1{left:12px;background:var(--or);color:#fff}
+.cmp .l2{right:12px;background:rgba(15,23,42,.75);color:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible~.bar::after{outline:3px solid #fff;outline-offset:3px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin:20px 6px 10px}
+.meta h3{font-size:22px}
+.meta a{font-size:14px;font-weight:600;color:var(--or);text-decoration:none}
+.meta a:hover{text-decoration:underline}
+.tl{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 6px 16px;font-size:13px;color:var(--mute)}
+.dark .tl{color:#94a3b8}
+.tl b{display:block;font-size:14px;color:var(--ink)}
+.dark .tl b{color:#fff}
+.tl .r{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 6px}
+.chips span{font-size:13px;padding:6px 12px;border-radius:99px;background:#f1f5f9;color:#334155}
+.dark .chips span{background:#334155;color:#e2e8f0}
+.verdict{margin:16px 6px 0;font:600 17px/1.35 "IBM Plex Sans",sans-serif;color:var(--or)}
+</style>
+
+<section class="sec" id="websites">
+  <div class="wrap">
+    <div class="head rv"><h2>Web<span>sites</span></h2><p>Portfolio heroes built around a full-body cartoon avatar beside the headline. Dates are when each one was listed on bestportfolio.in.</p></div>
+    <div class="orig web rv">
+      <div class="bw">
+        <div class="bw-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <a class="fs" href="https://amass3oud.vercel.app/" target="_blank" rel="noopener">⤢ Full screen</a>
+          <span class="url"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>amass3oud.vercel.app</span>
+          <a class="go" href="https://amass3oud.vercel.app/" target="_blank" rel="noopener" aria-label="Open the original portfolio">↗</a>
+        </div>
+        <div class="bw-view">
+          <iframe id="pfFrame" title="Ahmed Massoud's original portfolio, live" loading="lazy" src="pf/index.html"></iframe>
+          <div class="bw-badge" aria-hidden="true"><span>Verified<b>The original</b></span><em>Since Apr 2026</em></div>
+        </div>
+      </div>
+      <div><h3>The original portfolio</h3><p>Full-body cartoon avatar on the right, a huge two-colour name on the left. Shared on LinkedIn on 25 April 2026.</p><div class="acts"><a class="pill or" href="https://amass3oud.vercel.app/" target="_blank" rel="noopener">View portfolio ↗</a><a class="date" href="https://www.linkedin.com/feed/update/urn:li:activity:7453849410725306369/" target="_blank" rel="noopener">Posted 25 Apr 2026 ↗</a></div></div>
+    </div>
+    <div class="cards" id="siteCards"></div>
+  </div>
+</section>
+
+<section class="sec" id="posters">
+  <div class="wrap">
+    <div class="head rv"><h2>Post<span>ers</span></h2><p>"I've Joined" posters: a small headline on top, a huge company name behind a centred portrait, and diagonal shapes in the brand colour.</p></div>
+    <div class="orig web rv">
+      <div class="bw">
+        <div class="bw-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <a class="fs" href="https://www.linkedin.com/feed/update/urn:li:activity:7530232596220485632/" target="_blank" rel="noopener">⤢ Full screen</a>
+          <span class="url"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>linkedin.com/feed/update/…7530232596220485632</span>
+          <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7530232596220485632/" target="_blank" rel="noopener" aria-label="Open the original LinkedIn post">↗</a>
+        </div>
+        <div class="li-view">
+          <article class="li">
+            <header><img src="img/me.jpg" alt="" width="48" height="48"><div><b>Ahmed Massoud</b><span>Senior Product Designer at Jahez</span><span>22 Nov 2026 · 🌐</span></div><em>+ Follow</em></header>
+            <div class="li-tx" id="liTx">
+              <p>Happy to share that I'm Jahez, a new journey begins as Senior Product Designer at Jahez International Company</p>
+              <p>Jahez is shaping how millions of people order and experience food across the region, and I can't wait to design products that make those everyday moments a little better. Design at this scale, with real people and real habits, is exactly the kind of challenge I love.</p>
+              <p>A big thank you to Ayman Alnajjar, our Product Manager, working with him has been a real pleasure from day one.<br>And a special thanks to Mohamed Awadain Elsherif, who ran my interview and made the whole process feel easy. His warmth, experience and the way he works made me want to be part of this team.<br>Looking forward to building great things together.</p>
+              <button type="button" id="liMore">…more</button>
+            </div>
+            <img class="li-img" src="img/poster-jahez.jpg" alt="Ahmed's original I've Joined Jahez poster" width="1598" height="833">
+            <div class="li-stats"><span><i class="r1">👍</i><i class="r2">❤️</i><i class="r3">👏</i> 260</span><span>143 comments</span></div>
+            <div class="li-acts"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
+          </article>
+        </div>
+          <div class="bw-badge" aria-hidden="true" style="left:24px;bottom:24px"><span>Verified<b>The original</b></span><em>Since Nov 2026</em></div>
+      </div>
+      <div><h3>I've Joined Jahez</h3><p>Posted on LinkedIn when Ahmed joined Jahez as a Senior Product Designer.</p><div class="acts"><a class="pill or" href="https://www.linkedin.com/feed/update/urn:li:activity:7530232596220485632/" target="_blank" rel="noopener">View post ↗</a><span class="date">Posted 22 Nov 2026</span></div></div>
+    </div>
+    <div class="cards" id="posterCards"></div>
+  </div>
+</section>
+
+<style>
+.submit{background:var(--bg);padding:20px 0 0}
+.sub-in{position:relative;background:transparent;color:var(--ink);border-radius:44px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.sub-in .tx{position:relative;z-index:1;padding:60px 40px 60px 0}
+.sub-in h2{font-size:clamp(48px,6.4vw,96px);text-transform:uppercase}
+.sub-in h2 span{display:block;color:var(--or)}
+.sub-ring{position:absolute;left:78%;top:50%;width:min(720px,70vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(15,23,42,.1);animation:spin 60s linear infinite;pointer-events:none}
+.sub-ring::after{content:"";position:absolute;inset:18%;border-radius:50%;border:2px dashed rgba(255,78,0,.16)}
+.sub-in p{font-size:18px;margin:20px 0 28px;max-width:440px;color:var(--mute)}
+.sub-in .pill{background:var(--or);border-color:var(--or);color:#fff}.sub-in .pill:hover{box-shadow:0 12px 28px rgba(255,78,0,.35)}
+.sub-in .pill .ar{display:inline-block;transition:transform .3s var(--ease)}
+.sub-in .pill:hover .ar{transform:translate(3px,-3px)}
+.sub-q{position:absolute;right:-1%;bottom:-22%;font:700 clamp(300px,38vw,600px)/1 Clash,sans-serif;color:rgba(255,78,0,.06);transform:rotate(12deg);pointer-events:none;animation:qf 9s ease-in-out infinite}
+@keyframes qf{50%{transform:rotate(6deg) translateY(-18px)}}
+.caught{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:14px;font-weight:500;line-height:1.3}
+.caught .av{display:flex;flex:none}
+.caught .av img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid #fff;box-shadow:0 4px 12px rgba(15,23,42,.12);margin-left:-14px;background:#fff;transition:transform .3s var(--ease)}
+.caught .av img:first-child{margin-left:0}
+.caught .av img:hover{transform:translateY(-4px)}
+.caught b{display:block;font:700 24px/1 Clash,sans-serif}
+.step small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.submit{padding-top:60px}
+.steps{position:relative;z-index:1;display:grid;gap:14px;padding:60px 0;margin:0;list-style:none}
+.step{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:24px;background:#f6f7f9;border:1px solid var(--line);box-shadow:0 1px 0 rgba(15,23,42,.04);transition:transform .5s var(--ease),opacity .8s var(--ease),background .3s}
+.step:hover{transform:translateX(-6px);background:#fff;box-shadow:0 20px 40px rgba(15,23,42,.08)}
+.step:nth-child(2){margin-left:32px}
+.step:nth-child(3){margin-left:64px;background:var(--or);color:#fff;border-color:var(--or);box-shadow:0 20px 40px rgba(255,78,0,.25)}.step:nth-child(3):hover{background:var(--or)}
+.step>b{flex:none;font:700 42px/1 Clash,sans-serif;letter-spacing:-.02em;color:var(--or)}
+.step:nth-child(3)>b{color:#fff}.step small{color:var(--mute)}.step:nth-child(3) small{color:#fff}
+.step strong{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.step small{display:block;font-size:14px;opacity:.85;margin-top:2px;overflow-wrap:anywhere}
+.rv .step{opacity:0;transform:translateX(30px)}
+.rv.in .step{opacity:1;transform:none}
+.rv.in .step:nth-child(2){transition-delay:.12s}
+.rv.in .step:nth-child(3){transition-delay:.24s}
+.rv.in .step:hover{transform:translateX(-6px);transition-delay:0s}
+.sub-in{grid-template-columns:1fr}
+.sub-in .tx{padding:60px 0 10px}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 0 60px}
+.step:nth-child(n){margin-left:0}
+.step{flex-direction:column;align-items:flex-start;padding:26px}
+.rv .step{transform:translateY(30px)}
+.step:hover,.rv.in .step:hover{transform:translateY(-6px)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.step{flex-direction:row;align-items:center;padding:18px}}
+.lap{position:relative;align-self:end;justify-self:center;width:min(100%,520px);aspect-ratio:660/910}
+.lap video{width:100%;height:100%;display:block;object-fit:contain}
+.lap video.mul{mix-blend-mode:multiply}
+.ring{position:absolute;left:50%;top:44%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,255,255,.35);animation:spin 40s linear infinite;z-index:0}
+.lap video{position:relative;z-index:1}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:760px){.sub-in{grid-template-columns:1fr}.sub-in .tx{padding:30px 0 10px}.lap{width:80%}.steps{padding:24px 0 34px}.step:nth-child(n){margin-left:0}.step{padding:16px 18px}.step>b{font-size:34px}.sub-ring{left:90%;top:20%}}
+</style>
+<section class="submit" id="submit">
+  <div class="wrap">
+    <div class="sub-in rv">
+      <div class="tx">
+        <h2>Caught a <span>copycat?</span></h2>
+        <p>Spotted a portfolio or a poster that looks a little too familiar? Send me the link and I'll add it here, next to the original.</p>
+        <a class="pill" href="https://www.linkedin.com/in/mass3oudui/" target="_blank" rel="noopener">Send it on LinkedIn <span class="ar">↗</span></a>
+        
+      </div>
+      <span class="sub-q" aria-hidden="true">?</span>
+      
+      <ol class="steps">
+        <li class="step"><b>01</b><div><strong>Copy the link</strong><small>The portfolio or the post that looks familiar.</small></div></li>
+        <li class="step"><b>02</b><div><strong>Message me</strong><small><a href="https://www.linkedin.com/in/mass3oudui/" target="_blank" rel="noopener">linkedin.com/in/mass3oudui</a></small></div></li>
+        <li class="step"><b>03</b><div><strong>See it added here</strong><small>Right next to the original, with dates.</small></div></li>
+      </ol>
+      
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--bg);color:var(--ink);padding:40px 0 30px;overflow:hidden}
+footer .big{font:700 clamp(64px,15vw,230px)/.82 Clash,sans-serif;text-transform:uppercase;letter-spacing:-.03em}
+footer .big span{color:var(--or);display:block}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:0;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .row a{color:var(--ink);text-decoration:none;margin-left:20px}
+footer .row a:hover{color:var(--or)}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="row"><span>Copy Massoud · the collection · 2026 · inspired by Dennis Snellenberg's copydennis.com</span><span><a href="https://amass3oud.vercel.app/" target="_blank" rel="noopener">Original site</a><a href="https://www.linkedin.com/in/mass3oudui/" target="_blank" rel="noopener">LinkedIn</a></span></div>
+  </div>
+</footer>
+
+<script>
+{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sites=[
+ {name:"Ahmed Ashour",url:"https://aashour.com/",link:"aashour.com",img:"site-ashour.jpg",orig:"site-original.jpg",od:"Apr 2026",when:"15 Dec 2026",match:["Full-body cartoon avatar","Avatar right, headline left","Same illustration style","Waving pose"],verdict:"Same hero, darker lights."},
+ {name:"Prajakta Suryavanshi",url:"https://prajaktasuryavanshi.vercel.app/",link:"prajaktasuryavanshi.vercel.app",img:"site-prajakta.jpg",orig:"site-original.jpg",od:"Apr 2026",when:"2 Dec 2026",match:["Full-body 3D avatar","Avatar is the hero","Cut-out on a plain ground"],verdict:"Sat down, same idea."}
+];
+const AA="https://www.linkedin.com/in/ahmad-ali-%F0%9F%A6%84-1353a3200/details/experience/";
+const posters=[
+ {name:"Ahmad Ali",url:AA,link:"LinkedIn",img:"poster-ghadwa.jpg",title:"I've Joined Ghadwa",when:"≈ 5 Dec 2026",match:["\"I've Joined\" headline","Giant name behind the head","Red diagonal shapes","Helmet with a logo"],verdict:"Even the helmet came along."},
+ {name:"Ahmad Ali",url:AA,link:"LinkedIn",img:"poster-rebekia.jpg",title:"I've Joined Rebekia",when:"≈ 5 Dec 2026",match:["\"I've Joined\" headline","Giant name behind the head","Diagonal brand shapes"],verdict:"Same poster, new colours."},
+ {name:"Ahmad Ali",url:AA,link:"LinkedIn",img:"poster-maqsafy.jpg",title:"I've Joined Maqsafy",when:"≈ 5 Dec 2026",match:["\"I've Joined\" headline","Giant name behind the head","Diagonal brand shapes"],verdict:"Copy number three."},
+ {name:"Ahmad Ali",url:AA,link:"LinkedIn",img:"poster-masarat.jpg",title:"I've Joined Masarat",when:"≈ 5 Dec 2026",match:["\"I've Joined\" headline","Giant name behind the head","Centred portrait"],verdict:"And number four."},
+ {name:"Sayed Eldaly",url:"https://www.linkedin.com/in/sayed-eldaly/",link:"LinkedIn",img:"poster-astek.jpg",title:"I've Joined Astek",when:"≈ 13 Dec 2026",match:["\"I've Joined\" post","Centred portrait","Brand-colour ground"],verdict:"Borrowed the idea, skipped the name."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* hero words, letter by letter */
+document.querySelectorAll(".words .w").forEach((w,r)=>{w.innerHTML=[...w.dataset.t].map((c,i)=>`<span style="animation-delay:${.15+r*.18+i*.06}s">${c}</span>`).join("")});
+
+/* videos: transparent WebM where supported, multiply-blended MP4 on Safari */
+const safari=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+const setVid=(v,n)=>{if(safari){v.src=`img/${n}.mp4`;v.classList.add("mul")}else v.src=`img/${n}.webm`;v.play?.().catch(()=>{})};
+const liM=document.getElementById("liMore");liM&&liM.addEventListener("click",()=>document.getElementById("liTx").classList.add("open"));
+const pfF=document.getElementById("pfFrame"),pfV=pfF.parentElement;
+const fitPf=()=>{const k=pfV.clientWidth/1440;pfF.style.transform=`scale(${k})`;pfV.style.height=(810*k)+"px"};
+const pfRo=new ResizeObserver(fitPf);pfRo.observe(pfV);fitPf();
+
+
+/* speech bubble typing */
+const bub=document.getElementById("bub"),lines=["Hey, that's my design!","Next time, call me first.","Ctrl+C isn't a skill."];
+let li=0;
+const type=()=>{const t=lines[li%lines.length];let i=0;bub.classList.remove("done");bub.textContent="";
+ const step=()=>{bub.textContent=t.slice(0,++i);if(i<t.length)setTimeout(step,45);else{bub.classList.add("done");setTimeout(()=>{li++;type()},2600)}};step()};
+setTimeout(type,reduce?0:2300);
+
+/* floating stickers of the copies */
+
+
+/* marquee */
+
+
+/* cards */
+const card=(d,i,orig,od)=>`<article class="card rv" style="transition-delay:${(i%2)*.12}s">
+  <span class="num">#${String(i+1).padStart(2,"0")}</span>
+  <div class="cmp" style="--x:50%">
+    <img src="img/${d.img}" alt="${esc(d.name)}'s version" loading="lazy">
+    <img class="top" src="img/${orig}" alt="Ahmed's original" loading="lazy">
+    <span class="lb l1">Original</span><span class="lb l2">${esc(d.name)}</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare the original with ${esc(d.name)}'s version">
+    <div class="bar"></div>
+  </div>
+  <div class="meta"><h3>${esc(d.title||d.name)}</h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${d.title?esc(d.name)+" · ":""}${esc(d.link)} ↗</a></div>
+  <div class="tl"><span>Original<b>${esc(od)}</b></span><span class="r">Copy<b>${esc(d.when)}</b></span></div>
+  <div class="chips">${d.match.map(m=>`<span>${esc(m)}</span>`).join("")}</div>
+  <div class="verdict">${esc(d.verdict)}</div>
+</article>`;
+document.getElementById("siteCards").innerHTML=sites.map((d,i)=>card(d,i,d.orig,d.od)).join("");
+document.getElementById("posterCards").innerHTML=posters.map((d,i)=>card(d,i,"poster-jahez.jpg","≈ 22 Nov 2026")).join("");
+
+/* compare sliders, with a one-time nudge when they come into view */
+document.querySelectorAll(".cmp").forEach(c=>{const r=c.querySelector("input");r.addEventListener("input",()=>c.style.setProperty("--x",r.value+"%"))});
+const nudge=c=>{if(reduce)return;const r=c.querySelector("input"),t0=performance.now();
+ const f=t=>{const p=Math.min((t-t0)/1400,1);if(c.dataset.touched)return;const v=50+Math.sin(p*Math.PI*2)*22*(1-p);r.value=v;c.style.setProperty("--x",v+"%");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+document.querySelectorAll(".cmp input").forEach(r=>r.addEventListener("pointerdown",()=>r.closest(".cmp").dataset.touched=1));
+
+/* totals with count-up */
+const people=new Set([...sites,...posters].map(d=>d.name)).size;
+const tot=[[sites.length+posters.length,"copies so far"],[people,"people"],[1,"original"]];
+document.getElementById("totals").innerHTML=tot.map(([n,l])=>`<div class="rv"><b data-n="${n}">0</b><span>${l}</span></div>`).join("");
+const countUp=b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1100,1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};reduce?b.textContent=n:requestAnimationFrame(f)};
+
+/* reveal on scroll */
+const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add("in");revObs.unobserve(el);
+ el.querySelectorAll("b[data-n]").forEach(countUp);const c=el.querySelector(".cmp");if(c)setTimeout(()=>nudge(c),500)}),{threshold:.18});
+document.querySelectorAll(".rv").forEach(el=>revObs.observe(el));
+
+/* nav highlight that slides */
+const navIn=document.querySelector("nav .in"),blob=navIn.querySelector(".blob"),links=[...navIn.querySelectorAll("a")];
+const moveBlob=a=>{links.forEach(x=>x.classList.toggle("on",x===a));blob.style.left=a.offsetLeft+"px";blob.style.width=a.offsetWidth+"px"};
+requestAnimationFrame(()=>moveBlob(links[0]));
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const a=links.find(x=>x.getAttribute("href")==="#"+e.target.id);if(a&&a.offsetWidth)moveBlob(a)}}),{rootMargin:"-45% 0px -50% 0px"});
+["top","websites","posters","submit"].forEach(id=>navObs.observe(document.getElementById(id)));
+addEventListener("resize",()=>{const a=links.find(x=>x.classList.contains("on"));if(a&&a.offsetWidth)moveBlob(a)});
+}
+</script>
+</body>
+</html>
