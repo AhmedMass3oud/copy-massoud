@@ -38,7 +38,6 @@ nav .in a{position:relative;z-index:1;padding:10px 15px;border-radius:99px;font-
 nav .in a.on{color:#fff;font-weight:600}
 nav .blob{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:var(--or);transition:left .45s var(--ease),width .45s var(--ease)}
 nav .pill{height:44px;font-size:13px}
-@media(max-width:560px){nav .in a:nth-child(n+4){display:none}}
 
 .hero{position:relative;min-height:max(640px,100svh);overflow:hidden;background:transparent}
 
@@ -72,7 +71,6 @@ nav .pill{height:44px;font-size:13px}
 .scroll-h::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--or);animation:wheel 1.6s infinite}
 @keyframes wheel{to{transform:translateY(14px);opacity:0}}
 @media(max-width:860px){.scroll-h{display:none}.stk.s3,.stk.s4{display:none}}
-@media(max-width:640px){.char{height:52svh;bottom:150px;right:0}.intro{left:20px;bottom:20px}.bub{right:58%}.words{justify-content:start;padding:110px 0 0 20px}}
 </style>
 <nav aria-label="Main">
   <div class="in"><span class="blob"></span><a class="on" href="#top">Collection</a><a href="#websites">Websites</a><a href="#posters">Posters</a><a href="#submit">Submit</a></div>
@@ -369,6 +367,74 @@ footer .row a:hover{color:var(--or)}
   </div>
 </footer>
 
+<style>
+/* ---------- Mobile layer ---------- */
+@media(max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  /* nav: one compact pill, all sections reachable */
+  nav{top:10px;width:calc(100% - 20px);justify-content:center}
+  nav .pill{display:none}
+  nav .in{width:100%;justify-content:space-between}
+  nav .in a{flex:1;text-align:center;padding:12px 6px;font-size:13px;min-height:44px}
+  /* hero: title → line → buttons → image centred underneath */
+  .hero{min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:84px 16px 8px;overflow:visible}
+  .words{position:static;padding:0;align-items:flex-start;order:1}
+  .strike{font-size:13px;margin:0 0 12px 2px}
+  .words .w{font-size:clamp(44px,15.2vw,74px)}
+  .intro{position:static;order:2;margin-top:16px;gap:14px;left:auto;right:auto;bottom:auto}
+  .intro p{font-size:15px;max-width:none}
+  .intro .ctas{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .intro .ctas .pill{justify-content:center;padding:0 12px;height:48px}
+  .char{position:relative;order:3;right:auto;bottom:auto;height:auto;width:min(80vw,330px);aspect-ratio:778/1345;margin:72px auto 0;align-self:center}
+  .bub{right:auto;left:-4%;top:-58px;max-width:210px;font-size:13px;padding:10px 14px;border-radius:16px 16px 16px 4px;transform-origin:0 100%}
+  .stk{display:none}
+  /* totals: one tight row */
+  .count .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-block:28px 0}
+  .count .wrap>div{min-height:0;padding:14px 12px;border-radius:18px;gap:10px}
+  .count .wrap>div:first-child{grid-column:auto}
+  .count b{font-size:44px}
+  .count span{font-size:12px;line-height:1.3}
+  /* sections: lead with visuals, trim the prose */
+  .sec{padding:56px 0 28px}
+  .sec.dark{border-radius:28px 28px 0 0;margin-top:24px}
+  .head{margin-bottom:22px;gap:10px}
+  .head h2{font-size:clamp(48px,15vw,68px)}
+  .head p{display:none}
+  .orig{gap:16px;margin-bottom:28px}
+  .orig h3{font-size:24px;margin-bottom:8px}
+  .orig.web>div>p{display:none}
+  .orig .acts{margin-top:10px;gap:8px}
+  .orig .acts .pill{height:44px;padding:0 18px;font-size:14px}
+  .bw{border-radius:18px}
+  .bw-bar{padding:8px 10px;gap:8px}
+  .bw-bar .dots i{width:8px;height:8px}
+  .bw-bar .url{font-size:12px;padding:7px 12px;min-width:0}
+  .bw-badge{margin:10px;padding:8px 12px;font-size:12px}
+  .bw-badge b{font-size:13px}
+  .li-view{padding:12px 8px 12px}
+  .li header{padding:12px 12px 4px}
+  .li-tx{padding:4px 12px 10px}
+  .cards{gap:18px}
+  .card{border-radius:22px;padding:10px 10px 16px}
+  .card:hover{transform:none}
+  .num{top:-10px;right:14px;font-size:12px;padding:7px 10px}
+  .cmp{border-radius:14px}
+  .cmp .lb{top:8px;font-size:11px;padding:5px 9px}
+  .cmp .l1{left:8px}.cmp .l2{right:8px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cmp .bar::after{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .meta{margin:14px 4px 8px}
+  .meta h3{font-size:21px}
+  .chips{gap:6px;margin:0 4px}
+  .chips span{font-size:12px;padding:5px 10px}
+  .verdict{font-size:17px;margin:12px 4px 0}
+  /* submit */
+  .sub-in .tx p{display:none}
+  .sub-in h2{font-size:clamp(44px,13vw,64px)}
+  footer .row{flex-direction:column;gap:10px}
+  footer .row a{margin:0 18px 0 0}
+}
+</style>
 <script>
 {
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -394,8 +460,8 @@ const safari=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAge
 const setVid=(v,n)=>{if(safari){v.src=`img/${n}.mp4`;v.classList.add("mul")}else v.src=`img/${n}.webm`;v.play?.().catch(()=>{})};
 const liM=document.getElementById("liMore");liM&&liM.addEventListener("click",()=>document.getElementById("liTx").classList.add("open"));
 const pfF=document.getElementById("pfFrame"),pfV=pfF.parentElement;
-const fitPf=()=>{const k=pfV.clientWidth/1440;pfF.style.transform=`scale(${k})`;pfV.style.height=(810*k)+"px"};
-const pfRo=new ResizeObserver(fitPf);pfRo.observe(pfV);fitPf();
+const fitPf=()=>{const m=innerWidth<641,W=m?1280:1440,H=m?1040:810,k=pfV.clientWidth/W;pfF.style.width=W+"px";pfF.style.height=H+"px";pfF.style.transform=`scale(${k})`;pfV.style.height=(H*k)+"px"};
+const pfRo=new ResizeObserver(fitPf);pfRo.observe(pfV);addEventListener("resize",fitPf);fitPf();
 
 
 /* speech bubble typing */
