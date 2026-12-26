@@ -441,7 +441,8 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sites=[
  {name:"Ahmed Ashour",url:"https://aashour.com/",link:"aashour.com",img:"site-ashour.jpg",orig:"site-original.jpg",od:"Apr 2026",when:"15 Dec 2026",match:["Full-body cartoon avatar","Avatar right, headline left","Same illustration style","Waving pose"],verdict:"Same idea, in dark mode."},
  {name:"Prajakta Suryavanshi",url:"https://prajaktasuryavanshi.vercel.app/",link:"prajaktasuryavanshi.vercel.app",img:"site-prajakta.jpg",orig:"site-original.jpg",od:"Apr 2026",when:"2 Dec 2026",match:["Full-body 3D avatar","Avatar is the hero","Cut-out on a plain ground"],verdict:"The idea, taking a seat."},
- {name:"Marwan Mohamed",url:"https://cdn.bestportfolio.in/portfolio-gifs/marwan-ali-1796710291258-gif.gif",link:"old version (recording)",img:"site-marwan.jpg",orig:"site-original.jpg",od:"Apr 2026",when:"10 Dec 2026",match:["Full-body cartoon avatar","Avatar right, headline left","Speech bubble beside the avatar","Pose changes per section","Site changed since"],verdict:"Loved the idea, then moved on."}
+ {name:"Marwan Mohamed",url:"https://cdn.bestportfolio.in/portfolio-gifs/marwan-ali-1796710291258-gif.gif",link:"old version (recording)",img:"site-marwan.jpg",orig:"site-original.jpg",od:"Apr 2026",when:"10 Dec 2026",match:["Full-body cartoon avatar","Avatar right, headline left","Speech bubble beside the avatar","Pose changes per section","Site changed since"],verdict:"Loved the idea, then moved on."},
+ {name:"Ahmed Alghazali",url:"https://ahmedalghazali.net.ly/",link:"ahmedalghazali.net.ly",img:"site-alghazali.jpg",x:40,orig:"site-original.jpg",od:"Apr 2026",when:"25 Dec 2026",match:["Full-body cartoon avatar","Black tee, blue jeans, white sneakers","Same illustration style","Giant bold name","Orange accent"],verdict:"Same outfit, same first name."}
 ];
 const AA="https://www.linkedin.com/in/ahmad-ali-%F0%9F%A6%84-1353a3200/details/experience/";
 const posters=[
@@ -481,11 +482,11 @@ setTimeout(type,reduce?0:2300);
 /* cards */
 const card=(d,i,orig,od)=>`<article class="card rv" style="transition-delay:${(i%2)*.12}s">
   <span class="num">#${String(i+1).padStart(2,"0")}</span>
-  <div class="cmp" style="--x:50%">
+  <div class="cmp" style="--x:${d.x||50}%">
     <img src="img/${d.img}" alt="${esc(d.name)}'s version" loading="lazy">
     <img class="top" src="img/${orig}" alt="Ahmed's original" loading="lazy">
     <span class="lb l1">Original</span><span class="lb l2">${esc(d.name)}</span>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare the original with ${esc(d.name)}'s version">
+    <input type="range" min="0" max="100" value="${d.x||50}" aria-label="Compare the original with ${esc(d.name)}'s version">
     <div class="bar"></div>
   </div>
   <div class="meta"><h3>${esc(d.title||d.name)}</h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${d.title?esc(d.name)+" · ":""}${esc(d.link)} ↗</a></div>
@@ -498,8 +499,8 @@ document.getElementById("posterCards").innerHTML=posters.map((d,i)=>card(d,i,"po
 
 /* compare sliders, with a one-time nudge when they come into view */
 document.querySelectorAll(".cmp").forEach(c=>{const r=c.querySelector("input");r.addEventListener("input",()=>c.style.setProperty("--x",r.value+"%"))});
-const nudge=c=>{if(reduce)return;const r=c.querySelector("input"),t0=performance.now();
- const f=t=>{const p=Math.min((t-t0)/1400,1);if(c.dataset.touched)return;const v=50+Math.sin(p*Math.PI*2)*22*(1-p);r.value=v;c.style.setProperty("--x",v+"%");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const nudge=c=>{if(reduce)return;const r=c.querySelector("input"),x0=+r.value,t0=performance.now();
+ const f=t=>{const p=Math.min((t-t0)/1400,1);if(c.dataset.touched)return;const v=x0+Math.sin(p*Math.PI*2)*22*(1-p);r.value=v;c.style.setProperty("--x",v+"%");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 document.querySelectorAll(".cmp input").forEach(r=>r.addEventListener("pointerdown",()=>r.closest(".cmp").dataset.touched=1));
 
 /* totals with count-up */
